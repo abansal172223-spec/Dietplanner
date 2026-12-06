@@ -1,0 +1,670 @@
+:root {
+    --bg: #0a1020;
+    --panel: #131e32;
+    --panel2: #1b2940;
+    --border: rgba(255, 255, 255, .08);
+    --text: #f2f5fb;
+    --muted: #91a0b8;
+    --green: #68d9a8;
+    --blue: #76b8ff;
+    --purple: #b39aff;
+    --orange: #ffc17e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif
+}
+
+button,
+input,
+select {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh
+}
+
+.sidebar {
+    width: 245px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: #0e1729;
+    border-right: 1px solid var(--border);
+    padding: 27px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 5
+}
+
+.brand {
+    font: 800 22px Outfit, sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 48px 5px
+}
+
+.brand-icon {
+    background: var(--green);
+    color: #092017;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center
+}
+
+.green {
+    color: var(--green)
+}
+
+.nav-label,
+.eyebrow,
+.hero-tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: #8494ad
+}
+
+.nav-label {
+    margin: 0 0 13px 10px
+}
+
+.nav {
+    display: block;
+    text-decoration: none;
+    color: #a4b1c5;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 5px
+}
+
+.nav:hover,
+.nav.active {
+    background: #193a34;
+    color: var(--green)
+}
+
+.sidebar-bottom {
+    margin-top: auto
+}
+
+.side-note {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 12px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700
+}
+
+.side-note p {
+    color: #b5c1d1;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+    margin-top: 8px
+}
+
+.user-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding: 18px 3px 0;
+    font-size: 12px
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #285044;
+    color: var(--green);
+    font-weight: 700
+}
+
+.main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    max-width: 1600px;
+    padding: 35px 5%
+}
+
+.topbar,
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px
+}
+
+h1,
+h2,
+h3,
+.brand {
+    font-family: Outfit, sans-serif
+}
+
+h1 {
+    font-size: 32px;
+    margin: 7px 0
+}
+
+h1 span {
+    color: var(--green)
+}
+
+.muted,
+.section-head p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px
+}
+
+.hero {
+    margin-top: 30px;
+    padding: 32px 38px;
+    border-radius: 17px;
+    background: linear-gradient(110deg, #17473d, #1d5a4b, #22475a);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 210px
+}
+
+.hero h2 {
+    font-size: 34px;
+    line-height: 1.15;
+    margin: 12px 0
+}
+
+.hero p {
+    font-size: 13px;
+    color: #c7e5d8
+}
+
+.hero-emoji {
+    font-size: 100px;
+    padding-right: 5%
+}
+
+.light-btn {
+    margin-top: 19px;
+    padding: 11px 15px;
+    background: #e1fff0;
+    color: #14503a;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 700
+}
+
+.section {
+    margin-top: 38px
+}
+
+.section-head {
+    margin-bottom: 18px
+}
+
+.section-head h2 {
+    font-size: 21px
+}
+
+.pill {
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    padding: 7px 11px;
+    border-radius: 30px;
+    font-size: 10px;
+    color: #aebbd0
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px
+}
+
+.stat,
+.panel,
+.nutrient-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 19px
+}
+
+.stat {
+    position: relative
+}
+
+.stat>span:first-child {
+    font-size: 12px;
+    color: #b0bdd0
+}
+
+.stat-icon {
+    float: right;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center
+}
+
+.purple {
+    background: #342c52
+}
+
+.blue {
+    background: #1b3b55
+}
+
+.green-bg {
+    background: #1e493a
+}
+
+.orange {
+    background: #493a26
+}
+
+.stat h3 {
+    font-size: 29px;
+    margin: 15px 0 4px
+}
+
+.stat h3 small {
+    font: 12px 'DM Sans';
+    color: var(--muted)
+}
+
+.stat p {
+    font-size: 10px;
+    color: var(--muted)
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 17px
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 15px;
+    min-width: 0
+}
+
+.field label {
+    font-size: 11px;
+    color: #bdc8d8;
+    font-weight: 600
+}
+
+.field input,
+.field select {
+    background: #0d1729;
+    color: var(--text);
+    border: 1px solid #2b3b54;
+    padding: 12px;
+    border-radius: 8px;
+    outline: none;
+    width: 100%;
+    font-size: 12px;
+    min-width: 0
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--green)
+}
+
+.field select option {
+    background: #131e32
+}
+
+.form-row,
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px
+}
+
+.btn {
+    background: var(--green);
+    color: #092017;
+    border: 0;
+    padding: 12px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700
+}
+
+.btn:hover {
+    background: #91ebc2
+}
+
+.full {
+    width: 100%
+}
+
+.outline-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 15px;
+    border-radius: 8px
+}
+
+.food-preview {
+    padding: 12px;
+    background: #0d1729;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin: 4px 0 14px;
+    color: #aab9cd;
+    font-size: 11px;
+    line-height: 1.8
+}
+
+.food-preview strong {
+    color: var(--green)
+}
+
+.subhead {
+    font-size: 15px;
+    margin: 24px 0 10px
+}
+
+.food-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    padding: 12px 0
+}
+
+.food-item strong {
+    font-size: 12px;
+    display: block
+}
+
+.food-item small {
+    font-size: 10px;
+    color: var(--muted)
+}
+
+.delete {
+    background: none;
+    border: 0;
+    color: #ff9999;
+    padding: 8px
+}
+
+.water-center {
+    text-align: center;
+    padding: 30px 0
+}
+
+.water-center span {
+    font: 700 54px Outfit;
+    display: block
+}
+
+.water-center small {
+    color: var(--muted);
+    font-size: 11px
+}
+
+.water-art {
+    font-size: 48px;
+    margin-top: 13px
+}
+
+.water-actions {
+    display: flex;
+    gap: 9px
+}
+
+.water-actions button:first-child {
+    flex: 1
+}
+
+.note {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 15px
+}
+
+.nutrient-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px
+}
+
+.nutrient-card small {
+    font-size: 10px;
+    color: var(--muted)
+}
+
+.nutrient-card h3 {
+    font-size: 23px;
+    margin: 10px 0 4px
+}
+
+.nutrient-card p {
+    font-size: 10px;
+    color: var(--muted)
+}
+
+.nutrient-icon {
+    font-size: 20px
+}
+
+.chart-panel {
+    margin-top: 16px
+}
+
+.chart-panel canvas {
+    height: 260px !important;
+    margin-top: 15px
+}
+
+.suggestion-grid,
+.workout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px
+}
+
+.suggestion,
+.workout {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px
+}
+
+.suggestion .emoji,
+.workout .emoji {
+    font-size: 27px
+}
+
+.suggestion h3,
+.workout h3 {
+    font-size: 14px;
+    margin: 10px 0 6px
+}
+
+.suggestion p,
+.workout p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6
+}
+
+.suggestion small,
+.workout small {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--green);
+    font-size: 10px
+}
+
+.full {
+    margin-top: 4px
+}
+
+.full-field,
+.full {
+    grid-column: 1/-1
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    margin-top: 45px;
+    padding: 20px 0;
+    color: var(--muted);
+    font-size: 10px
+}
+
+@media(max-width:1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .nutrient-grid {
+        grid-template-columns: repeat(3, 1fr)
+    }
+
+    .main {
+        padding: 28px 3%
+    }
+}
+
+@media(max-width:800px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px
+    }
+
+    .brand {
+        font-size: 0;
+        margin: 0 auto 35px
+    }
+
+    .brand-icon {
+        font-size: 20px
+    }
+
+    .nav {
+        font-size: 0;
+        text-align: center;
+        padding: 15px 3px
+    }
+
+    .nav::first-letter {
+        font-size: 17px
+    }
+
+    .nav-label,
+    .sidebar-bottom {
+        display: none
+    }
+
+    .main {
+        margin-left: 65px;
+        width: calc(100% - 65px)
+    }
+
+    .grid-two {
+        grid-template-columns: 1fr
+    }
+}
+
+@media(max-width:560px) {
+    .main {
+        padding: 22px 13px
+    }
+
+    .topbar {
+        align-items: flex-start
+    }
+
+    .topbar .btn {
+        padding: 10px;
+        font-size: 10px
+    }
+
+    .hero {
+        padding: 23px 18px
+    }
+
+    .hero h2 {
+        font-size: 27px
+    }
+
+    .hero-emoji {
+        font-size: 55px;
+        padding: 0
+    }
+
+    .stats {
+        gap: 9px
+    }
+
+    .stat {
+        padding: 13px
+    }
+
+    .stat h3 {
+        font-size: 23px
+    }
+
+    .nutrient-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .suggestion-grid,
+    .workout-grid {
+        grid-template-columns: 1fr
+    }
+
+    .form-row,
+    .profile-grid {
+        grid-template-columns: 1fr
+    }
+
+    .full-field {
+        grid-column: auto
+    }
+}

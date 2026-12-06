@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack Pro | Nutrition & Fitness</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="brand"><span class="brand-icon">N</span> NutriTrack<span class="green">.</span></div>
+            <p class="nav-label">MENU</p>
+            <a class="nav active" href="#dashboard">▦ Dashboard</a>
+            <a class="nav" href="#food">＋ Food tracker</a>
+            <a class="nav" href="#nutrition">◉ Nutrients</a>
+            <a class="nav" href="#suggestions">✦ Food suggestions</a>
+            <a class="nav" href="#fitness">⚡ Fitness planner</a>
+            <a class="nav" href="#profile">◎ My profile</a>
+            <div class="sidebar-bottom">
+                <div class="side-note">✦ YOUR DAILY REMINDER<p>Consistency matters more than perfection. Build balanced
+                        habits one day at a time.</p>
+                </div>
+                <div class="user-mini">
+                    <div class="avatar" id="avatar">U</div><span id="sideName">Your profile</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main" id="dashboard">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow" id="dateText">YOUR WELLNESS DASHBOARD</p>
+                    <h1>Welcome, <span id="welcomeName">there</span></h1>
+                    <p class="muted">Your nutrition, food and activity overview.</p>
+                </div>
+                <button class="btn" onclick="goTo('food')">＋ Log food</button>
+            </header>
+
+            <section class="hero">
+                <div>
+                    <span class="hero-tag">NUTRITION + FITNESS</span>
+                    <h2>Fuel your day.<br>Build healthy habits.</h2>
+                    <p>Understand your food choices and make room for variety.</p>
+                    <button class="light-btn" onclick="goTo('nutrition')">Explore nutrition →</button>
+                </div>
+                <div class="hero-emoji">🥑</div>
+            </section>
+
+            <section class="section">
+                <div class="section-head">
+                    <div>
+                        <h2>Today's overview</h2>
+                        <p>Your food and activity summary.</p>
+                    </div><span class="pill" id="todayPill">Today</span>
+                </div>
+                <div class="stats">
+                    <div class="stat"><span>Protein logged</span>
+                        <div class="stat-icon purple">🥚</div>
+                        <h3><span id="proteinTotal">0</span><small> g</small></h3>
+                        <p>Estimated from logged food</p>
+                    </div>
+                    <div class="stat"><span>Food entries</span>
+                        <div class="stat-icon blue">🍽️</div>
+                        <h3 id="foodCount">0</h3>
+                        <p>Meals and snacks recorded</p>
+                    </div>
+                    <div class="stat"><span>Food groups</span>
+                        <div class="stat-icon green">🥗</div>
+                        <h3 id="groupCount">0</h3>
+                        <p>Different groups logged</p>
+                    </div>
+                    <div class="stat"><span>Water logged</span>
+                        <div class="stat-icon orange">💧</div>
+                        <h3><span id="waterTotal">0</span><small> glasses</small></h3>
+                        <p>Hydration check-in</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid-two section">
+                <div class="panel" id="food">
+                    <div class="section-head">
+                        <div>
+                            <h2>Food tracker</h2>
+                            <p>Select a food and portion to estimate nutrients.</p>
+                        </div><span class="pill">FOOD LOG</span>
+                    </div>
+                    <form id="foodForm">
+                        <div class="field">
+                            <label for="foodSelect">Choose food</label>
+                            <select id="foodSelect"></select>
+                        </div>
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="portion">Portion size (grams)</label>
+                                <input id="portion" type="number" min="1" max="2000" value="100" required>
+                            </div>
+                            <div class="field">
+                                <label for="mealType">Meal type</label>
+                                <select id="mealType">
+                                    <option>Breakfast</option>
+                                    <option>Lunch</option>
+                                    <option>Snack</option>
+                                    <option>Dinner</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="food-preview" id="foodPreview"></div>
+                        <button class="btn full" type="submit">＋ Add food to today's log</button>
+                    </form>
+                    <h3 class="subhead">Today's food log</h3>
+                    <div id="foodLog" class="food-log"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="section-head">
+                        <div>
+                            <h2>Hydration</h2>
+                            <p>Keep track of your water intake.</p>
+                        </div><span class="stat-icon blue">💧</span>
+                    </div>
+                    <div class="water-center"><span id="waterBig">0</span><small>glasses logged today</small>
+                        <div class="water-art">💧</div>
+                    </div>
+                    <div class="water-actions">
+                        <button class="btn" id="addWater">＋ Add glass</button>
+                        <button class="outline-btn" id="removeWater">− Remove</button>
+                    </div>
+                    <p class="note">Hydration needs vary with activity, climate and individual circumstances. Drink
+                        regularly and respond to thirst.</p>
+                </div>
+            </section>
+
+            <section class="section" id="nutrition">
+                <div class="section-head">
+                    <div>
+                        <h2>Nutrient intelligence</h2>
+                        <p>Estimated nutrient amounts from your logged foods.</p>
+                    </div><span class="pill">LIVE ANALYSIS</span>
+                </div>
+                <div class="nutrient-grid" id="nutrientGrid"></div>
+                <div class="panel chart-panel">
+                    <div class="section-head">
+                        <div>
+                            <h2>Your nutrient breakdown</h2>
+                            <p>Estimated nutrients consumed from today's food log.</p>
+                        </div>
+                    </div>
+                    <canvas id="nutrientChart"></canvas>
+                </div>
+                <p class="note">These estimates depend on the selected food, preparation and portion. They are not a
+                    diagnosis of deficiency or a complete measure of nutritional adequacy.</p>
+            </section>
+
+            <section class="section" id="suggestions">
+                <div class="section-head">
+                    <div>
+                        <h2>Smart food suggestions</h2>
+                        <p>Explore foods that can add nutrients and variety to your meals.</p>
+                    </div>
+                </div>
+                <div id="suggestionList" class="suggestion-grid"></div>
+            </section>
+
+            <section class="section" id="fitness">
+                <div class="section-head">
+                    <div>
+                        <h2>Fitness & movement planner</h2>
+                        <p>Choose enjoyable activities that suit your experience and energy.</p>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="fitnessLevel">Experience level</label>
+                            <select id="fitnessLevel">
+                                <option>Beginner</option>
+                                <option>Intermediate</option>
+                                <option>Experienced</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="fitnessType">Activity preference</label>
+                            <select id="fitnessType">
+                                <option>Balanced</option>
+                                <option>Strength</option>
+                                <option>Cardio</option>
+                                <option>Flexibility</option>
+                                <option>Sports</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn" id="generateWorkout">Generate activity ideas</button>
+                    <div id="workoutList" class="workout-grid"></div>
+                    <p class="note">Start comfortably, use good technique and allow recovery. Stop if you feel pain,
+                        dizziness or unwell. Ask a qualified coach to help with unfamiliar exercises.</p>
+                </div>
+            </section>
+
+            <section class="section" id="profile">
+                <div class="section-head">
+                    <div>
+                        <h2>Personal profile</h2>
+                        <p>Set your details and food preferences.</p>
+                    </div>
+                </div>
+                <div class="panel">
+                    <form id="profileForm">
+                        <div class="profile-grid">
+                            <div class="field"><label>Name</label><input id="name" placeholder="Your name"></div>
+                            <div class="field"><label>Age</label><input id="age" type="number" min="1" max="120"
+                                    placeholder="Age"></div>
+                            <div class="field"><label>Height (cm)</label><input id="height" type="number" min="50"
+                                    max="250" placeholder="Height"></div>
+                            <div class="field"><label>Weight (kg)</label><input id="weight" type="number" min="10"
+                                    max="300" step=".1" placeholder="Weight"></div>
+                            <div class="field"><label>Activity level</label><select id="activity">
+                                    <option>Mostly sitting</option>
+                                    <option>Lightly active</option>
+                                    <option>Moderately active</option>
+                                    <option>Very active</option>
+                                </select></div>
+                            <div class="field"><label>Food preference</label><select id="diet">
+                                    <option>Vegetarian</option>
+                                    <option>Vegan</option>
+                                    <option>Eggetarian</option>
+                                    <option>Non-vegetarian</option>
+                                    <option>No preference</option>
+                                </select></div>
+                            <div class="field full"><label>Allergies or foods to avoid</label><input id="allergies"
+                                    placeholder="Enter known allergies or restrictions"></div>
+                        </div>
+                        <button class="btn" type="submit">Save profile</button>
+                    </form>
+                    <p class="note">Profile measurements are stored for reference only. The app does not use them to
+                        prescribe a diet, calorie limit or exercise intensity.</p>
+                </div>
+            </section>
+
+            <footer>NutriTrack Pro · Nutrition estimates are informational, not medical advice.</footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
